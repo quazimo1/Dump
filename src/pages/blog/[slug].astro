@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection, getEntryBySlug } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<BaseLayout title={`${post.data.title} | Harshil Gupta`} description={post.data.description}>
+  <Header />
+  
+  <main class="pt-20 min-h-screen">
+    <article class="py-20 px-4">
+      <div class="max-w-3xl mx-auto">
+        <a href="/blog" class="inline-flex items-center gap-2 text-primary hover:underline mb-8">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          Back to all posts
+        </a>
+        
+        <header class="mb-8">
+          <h1 class="text-4xl font-bold mb-4">{post.data.title}</h1>
+          <div class="flex items-center gap-4 text-sm text-gray-500">
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+              })}
+            </time>
+            <span>•</span>
+            <div class="flex gap-2">
+              {post.data.tags.map(tag => (
+                <a href={`/blog?tag=${tag}`} class="text-primary font-mono hover:underline">
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          </div>
+        </header>
+        
+        <div class="prose prose-invert prose-lg max-w-none">
+          <Content />
+        </div>
+        
+        <footer class="mt-12 pt-8 border-t border-white/10">
+          <p class="text-gray-400 text-sm">
+            Thanks for reading! If you have thoughts or corrections, 
+            <a href="mailto:harshilgpta2003@gmail.com" class="text-primary hover:underline">let me know</a>.
+          </p>
+        </footer>
+      </div>
+    </article>
+  </main>
+  
+  <Footer />
+</BaseLayout>
+
+<style is:global>
+  .prose {
+    color: #e2e8f0;
+  }
+  
+  .prose h2 {
+    color: #6366f1;
+    margin-top: 2em;
+    margin-bottom: 1em;
+  }
+  
+  .prose h3 {
+    color: #a855f7;
+    margin-top: 1.5em;
+    margin-bottom: 0.75em;
+  }
+  
+  .prose p {
+    margin-bottom: 1.25em;
+    line-height: 1.75;
+  }
+  
+  .prose code {
+    background: #1e293b;
+    padding: 0.2em 0.4em;
+    border-radius: 0.25em;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.875em;
+  }
+  
+  .prose pre {
+    background: #0f172a;
+    padding: 1em;
+    border-radius: 0.5em;
+    overflow-x: auto;
+    margin: 1.5em 0;
+  }
+  
+  .prose pre code {
+    background: transparent;
+    padding: 0;
+  }
+  
+  .prose ul, .prose ol {
+    margin-bottom: 1.25em;
+    padding-left: 1.5em;
+  }
+  
+  .prose li {
+    margin-bottom: 0.5em;
+  }
+  
+  .prose a {
+    color: #6366f1;
+    text-decoration: underline;
+  }
+  
+  .prose a:hover {
+    color: #a855f7;
+  }
+  
+  .prose blockquote {
+    border-left: 4px solid #6366f1;
+    padding-left: 1em;
+    margin-left: 0;
+    color: #94a3b8;
+  }
+</style>

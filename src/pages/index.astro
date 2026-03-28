@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+const blogPosts = await getCollection('blog');
+
+const featuredProjects = projects
+  .filter(p => p.data.featured)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const recentPosts = blogPosts
+  .filter(p => !p.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title="Harshil Gupta | Graphics Software Developer">
+  <Header />
+  
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="min-h-[80vh] flex items-center justify-center px-4">
+      <div class="max-w-4xl text-center">
+        <p class="text-primary font-mono mb-4">Hi, my name is</p>
+        <h1 class="text-5xl md:text-7xl font-bold mb-4">
+          Harshil Gupta.
+        </h1>
+        <h2 class="text-4xl md:text-6xl font-bold text-gray-400 mb-6">
+          I write code that talks to hardware.
+        </h2>
+        <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-8">
+          Graphics Software Developer @ Intel. I work on display drivers, 
+          dive into C++ internals, explore embedded systems, FPGA, and 
+          occasionally make Minecraft look pretty with shaders.
+        </p>
+        <div class="flex gap-4 justify-center">
+          <a href="/projects" class="bg-primary hover:bg-primary/80 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+            View My Work
+          </a>
+          <a href="/blog" class="border border-primary text-primary hover:bg-primary/10 px-6 py-3 rounded-lg font-medium transition-colors">
+            Learning Log
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Preview -->
+    <section id="about" class="py-20 px-4 bg-dark/50">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+          <span class="text-primary font-mono">01.</span>
+          About Me
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="md:col-span-2 space-y-4 text-gray-400">
+            <p>
+              I'm a Graphics Software Developer working on display driver code at Intel. 
+              My days are spent knee-deep in C++, understanding hardware internals, 
+              and making sure pixels end up where they're supposed to.
+            </p>
+            <p>
+              Before Intel, I was at <strong class="text-light">BITS Pilani Goa Campus</strong>, 
+              where I discovered my love for low-level programming and graphics.
+            </p>
+            <p>
+              When I'm not debugging driver issues, you'll find me:
+            </p>
+            <ul class="grid grid-cols-2 gap-2 mt-4">
+              <li class="flex items-center gap-2">
+                <span class="text-primary">▹</span> Writing C++ code
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary">▹</span> Learning embedded systems
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary">▹</span> Experimenting with FPGAs
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary">▹</span> Making Minecraft shaders
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary">▹</span> Graphics programming
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary">▹</span> Playing football
+              </li>
+            </ul>
+          </div>
+          <div class="flex justify-center">
+            <div class="relative w-48 h-48">
+              <div class="absolute inset-0 border-2 border-primary rounded-lg translate-x-3 translate-y-3"></div>
+              <div class="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-lg opacity-80"></div>
+              <img 
+                src="/profile.jpg" 
+                alt="Harshil Gupta"
+                class="absolute inset-2 w-[95%] h-[95%] object-cover rounded-lg grayscale hover:grayscale-0 transition-all"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="py-20 px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+          <span class="text-primary font-mono">02.</span>
+          Featured Projects
+        </h2>
+        <div class="grid gap-6">
+          {featuredProjects.length > 0 ? (
+            featuredProjects.map(project => (
+              <a 
+                href={project.data.github || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block group"
+              >
+                <article class="bg-dark/50 hover:bg-dark p-6 rounded-lg border border-white/5 hover:border-primary/50 transition-colors">
+                  <div class="flex items-start justify-between mb-2">
+                    <h3 class="text-xl font-bold group-hover:text-primary transition-colors">
+                      {project.data.title}
+                    </h3>
+                    <svg class="w-6 h-6 text-gray-400 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </div>
+                  <p class="text-gray-400 mb-4">{project.data.description}</p>
+                  <div class="flex flex-wrap gap-2">
+                    {project.data.tags.map(tag => (
+                      <span class="text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </a>
+            ))
+          ) : (
+            <p class="text-gray-400 text-center py-8">Projects coming soon...</p>
+          )}
+        </div>
+        <div class="text-center mt-8">
+          <a href="/projects" class="text-primary hover:underline">View all projects →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Blog Posts -->
+    <section class="py-20 px-4 bg-dark/50">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+          <span class="text-primary font-mono">03.</span>
+          Learning Log
+        </h2>
+        <div class="grid gap-4">
+          {recentPosts.length > 0 ? (
+            recentPosts.map(post => (
+              <a href={`/blog/${post.slug}`} class="block group">
+                <article class="hover:bg-dark/50 p-4 rounded-lg transition-colors">
+                  <div class="flex items-center gap-4 text-sm text-gray-500 mb-2">
+                    <time datetime={post.data.pubDate.toISOString()}>
+                      {post.data.pubDate.toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric' 
+                      })}
+                    </time>
+                    <span>•</span>
+                    <div class="flex gap-2">
+                      {post.data.tags.slice(0, 3).map(tag => (
+                        <span class="text-primary font-mono text-xs">#{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <h3 class="text-lg font-bold group-hover:text-primary transition-colors">
+                    {post.data.title}
+                  </h3>
+                  <p class="text-gray-400 text-sm mt-1">{post.data.description}</p>
+                </article>
+              </a>
+            ))
+          ) : (
+            <p class="text-gray-400 text-center py-8">Learning logs coming soon...</p>
+          )}
+        </div>
+        <div class="text-center mt-8">
+          <a href="/blog" class="text-primary hover:underline">Read all posts →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</BaseLayout>

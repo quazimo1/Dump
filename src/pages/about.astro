@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="About | Harshil Gupta">
+  <Header />
+  
+  <main class="pt-20 min-h-screen">
+    <section class="py-20 px-4">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl font-bold mb-8 flex items-center gap-3">
+          <span class="text-primary font-mono">01.</span>
+          About Me
+        </h1>
+        
+        <div class="prose prose-invert prose-lg max-w-none">
+          <p class="text-gray-400">
+            Hey! I'm Harshil, a <strong class="text-light">Graphics Software Developer</strong> 
+            working on display driver code at Intel. My job involves writing low-level code 
+            that bridges software and hardware – making sure every pixel finds its home on 
+            your screen.
+          </p>
+          
+          <h2 class="text-2xl font-bold mt-8 mb-4 text-primary">The Journey</h2>
+          <p class="text-gray-400">
+            I graduated from <strong class="text-light">BITS Pilani Goa Campus</strong>, where 
+            I discovered my passion for systems programming. What started as curiosity about 
+            how computers work turned into a career working on some of the most complex 
+            software-hardware interfaces.
+          </p>
+          
+          <h2 class="text-2xl font-bold mt-8 mb-4 text-primary">What I Do</h2>
+          <div class="grid md:grid-cols-2 gap-4 mt-6">
+            <div class="bg-dark/50 p-4 rounded-lg border border-white/5">
+              <h3 class="font-bold mb-2">💼 At Work</h3>
+              <ul class="text-gray-400 space-y-2 text-sm">
+                <li>• Display driver development</li>
+                <li>• Low-level C++ programming</li>
+                <li>• Hardware-software interfaces</li>
+                <li>• Graphics pipeline optimization</li>
+              </ul>
+            </div>
+            <div class="bg-dark/50 p-4 rounded-lg border border-white/5">
+              <h3 class="font-bold mb-2">🏠 For Fun</h3>
+              <ul class="text-gray-400 space-y-2 text-sm">
+                <li>• C++ deep dives</li>
+                <li>• Embedded systems</li>
+                <li>• FPGA projects</li>
+                <li>• Minecraft shaders & mods</li>
+              </ul>
+            </div>
+          </div>
+          
+          <h2 class="text-2xl font-bold mt-8 mb-4 text-primary">Tech Stack</h2>
+          <div class="flex flex-wrap gap-2 mt-4">
+            {['C++', 'C', 'Python', 'Verilog', 'VHDL', 'OpenGL', 'Vulkan', 'Linux', 'Git', 'CMake', 'GDB'].map(tech => (
+              <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm font-mono">
+                {tech}
+              </span>
+            ))}
+          </div>
+          
+          <h2 class="text-2xl font-bold mt-8 mb-4 text-primary">Beyond Code</h2>
+          <p class="text-gray-400">
+            When I'm not staring at assembly output or debugging race conditions:
+          </p>
+          <ul class="text-gray-400 space-y-2 mt-4">
+            <li>⚽ <strong>Football</strong> – Playing or watching</li>
+            <li>🎮 <strong>Gaming</strong> – Especially modded Minecraft</li>
+            <li>📺 <strong>Anime</strong> – Binge-watching when deadlines approach</li>
+            <li>📚 <strong>Learning</strong> – Always diving into something new</li>
+          </ul>
+          
+          <h2 class="text-2xl font-bold mt-8 mb-4 text-primary">Get In Touch</h2>
+          <p class="text-gray-400">
+            Want to talk about graphics programming, embedded systems, or just share 
+            your favorite anime? I'm always open to interesting conversations.
+          </p>
+          <div class="flex gap-4 mt-6">
+            <a href="mailto:harshilgpta2003@gmail.com" class="bg-primary hover:bg-primary/80 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+              Say Hello
+            </a>
+            <a href="https://github.com/quazimo1" target="_blank" rel="noopener noreferrer" class="border border-primary text-primary hover:bg-primary/10 px-6 py-3 rounded-lg font-medium transition-colors">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</BaseLayout>

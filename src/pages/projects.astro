@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const projects = allProjects.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="Projects | Harshil Gupta">
+  <Header />
+  
+  <main class="pt-20 min-h-screen">
+    <section class="py-20 px-4">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-bold mb-4 flex items-center gap-3">
+          <span class="text-primary font-mono">02.</span>
+          Projects
+        </h1>
+        <p class="text-gray-400 mb-12 max-w-2xl">
+          A collection of things I've built – from graphics programming experiments 
+          to Minecraft mods and embedded projects.
+        </p>
+        
+        <div class="grid gap-6">
+          {projects.length > 0 ? (
+            projects.map(project => (
+              <article class="bg-dark/50 hover:bg-dark p-6 rounded-lg border border-white/5 hover:border-primary/50 transition-colors">
+                <div class="flex items-start justify-between mb-4">
+                  <div>
+                    <h2 class="text-2xl font-bold mb-2">
+                      {project.data.github ? (
+                        <a href={project.data.github} target="_blank" rel="noopener noreferrer" class="group hover:text-primary transition-colors">
+                          {project.data.title}
+                          <svg class="inline-block w-5 h-5 ml-2 text-gray-400 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                          </svg>
+                        </a>
+                      ) : (
+                        project.data.title
+                      )}
+                    </h2>
+                    <p class="text-gray-400">{project.data.description}</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 mt-4">
+                  <div class="flex flex-wrap gap-2">
+                    {project.data.tags.map(tag => (
+                      <span class="text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <time class="text-sm text-gray-500 ml-auto">
+                    {project.data.pubDate.toLocaleDateString('en-US', { 
+                      year: 'numeric', 
+                      month: 'short' 
+                    })}
+                  </time>
+                </div>
+              </article>
+            ))
+          ) : (
+            <div class="text-center py-12">
+              <p class="text-gray-400 mb-4">Projects are loading...</p>
+              <p class="text-sm text-gray-500">Check back soon for updates!</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</BaseLayout>

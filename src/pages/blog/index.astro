@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+const posts = allPosts
+  .filter(post => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+// Get all unique tags
+const allTags = [...new Set(posts.flatMap(p => p.data.tags))];
+---
+
+<BaseLayout title="Learning Log | Harshil Gupta">
+  <Header />
+  
+  <main class="pt-20 min-h-screen">
+    <section class="py-20 px-4">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-bold mb-4 flex items-center gap-3">
+          <span class="text-primary font-mono">03.</span>
+          Learning Log
+        </h1>
+        <p class="text-gray-400 mb-12 max-w-2xl">
+          Notes, deep dives, and random thoughts from my journey through 
+          graphics programming, C++, embedded systems, and more.
+        </p>
+        
+        <!-- Tags Filter -->
+        {allTags.length > 0 && (
+          <div class="flex flex-wrap gap-2 mb-8">
+            <span class="text-sm text-gray-500 py-1">Filter:</span>
+            {allTags.map(tag => (
+              <span class="text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded cursor-pointer hover:bg-primary/20 transition-colors">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+        
+        <!-- Posts List -->
+        <div class="space-y-4">
+          {posts.length > 0 ? (
+            posts.map(post => (
+              <a href={`/blog/${post.slug}`} class="block group">
+                <article class="hover:bg-dark/50 p-6 rounded-lg border border-white/5 hover:border-primary/50 transition-colors">
+                  <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                    <time datetime={post.data.pubDate.toISOString()}>
+                      {post.data.pubDate.toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric' 
+                      })}
+                    </time>
+                    <span>•</span>
+                    <div class="flex gap-2">
+                      {post.data.tags.map(tag => (
+                        <span class="text-primary font-mono text-xs">#{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <h2 class="text-xl font-bold group-hover:text-primary transition-colors mb-2">
+                    {post.data.title}
+                  </h2>
+                  <p class="text-gray-400">{post.data.description}</p>
+                </article>
+              </a>
+            ))
+          ) : (
+            <div class="text-center py-12">
+              <p class="text-gray-400 mb-4">No posts yet...</p>
+              <p class="text-sm text-gray-500">Learning in progress. Check back soon!</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</BaseLayout>
